@@ -61,7 +61,7 @@ Search "container anti-mould strip". The page opens at ¥0.01 (per strip, MOQ 1,
 All 20 "6m LED street light" listings, price-sorted, so you can see the tags land on real rows.
 
 | Price ¥ | MOQ | Tag | Seller | What it is | Listing |
-|---:|---:|---:|---|---|---|
+|---:|---:|---|---|---|---|
 | 3.19 | 5 | BAIT | 高邮耀祥照明电器厂 | Galvanised pole, no lamp | [1085108013181](https://detail.1688.com/offer/1085108013181.html) |
 | 88 | 1 | OFF-SPEC | 中山弘源照明厂 | Decorative landscape set, 回纹 pole | [1031873311132](https://detail.1688.com/offer/1031873311132.html) |
 | 92 | 1 | OFF-SPEC | 临沂恒鑫光电科技有限公司 | Decorative landscape set, 回纹 pole | [1059212836738](https://detail.1688.com/offer/1059212836738.html) |
