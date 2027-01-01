@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba "Verified Supplier" badge: what it checks, what it costs the seller, and what it does not cover</title>
+<meta name="description" content="The Verified Supplier tag on Alibaba is a paid membership tier with a one-day SGS or TÜV site visit. It verifies the company existed with those machines that day. It does not verify your order, your samples, or who receives your deposit. Here is exactly what the audit covers and the four checks it leaves to you.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16202c;--muted:#5b6675;--line:#e3e7ec;--brand:#0b6ef6;--brand-2:#0a57c2;--ok:#168a4a;--warn:#b7791f;--bad:#c53030}
+*{box-sizing:border-box}html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand);text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;font-size:20px;color:var(--ink)}.brand span{color:var(--brand)}
+.nav nav{display:flex;gap:18px;align-items:center}.nav nav a{color:var(--muted);font-weight:500}.nav nav a:hover{color:var(--ink)}.nav nav a.btn{color:#fff}.nav nav a.btn:hover{color:#fff}
+.hero{background:linear-gradient(135deg,#0b2a5b,#0b6ef6);color:#fff;padding:72px 0 64px}.hero h1{font-size:40px;line-height:1.15;margin:0 0 16px}.lead{font-size:18px;max-width:760px;opacity:.92}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.trust{display:flex;gap:22px;list-style:none;padding:0;margin:26px 0 0;flex-wrap:wrap;font-size:14px;opacity:.9}.trust li::before{content:"✓";margin-right:6px;font-weight:700}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer;font-size:15px;transition:.15s}.btn:hover{background:var(--brand-2)}.btn.ghost{background:rgba(255,255,255,.15);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.25)}.btn.small{padding:8px 14px;font-size:14px}.btn.ghost2{background:#eef2f7;color:var(--ink);text-decoration:none}.btn.ghost2:hover{background:#e0e6ee}
+#orders-table .pay-link{min-width:260px;font-size:12px;padding:6px 8px}
+.section{padding:56px 0}.section.alt{background:#fff}.section h2{font-size:28px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;gap:20px}.grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.card h3{margin:0 0 10px;font-size:18px}.card p{margin:0 0 10px;color:var(--muted)}.card .price{color:var(--ink);font-weight:600}
+.quote-box{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.quote-form{display:grid;gap:14px}.quote-form label,.contact-form label{display:grid;gap:6px;font-weight:600;font-size:14px}.contact-form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.quote-result table,.table{width:100%;border-collapse:collapse}.quote-result td{padding:8px 0;border-bottom:1px solid var(--line)}.quote-result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-size:20px;margin:14px 0 4px}.note,.muted{color:var(--muted);font-size:14px}
+.steps{padding-left:20px}.steps li{margin-bottom:12px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
+.status{min-height:20px;font-weight:600}.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
+.footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.table{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}.table th,.table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{background:#f0f3f7;font-weight:600}.table textarea{min-height:42px}
+.table td.status-cell,.table td.notes-cell,.table td.action-cell{white-space:nowrap;min-width:120px}.table td.status-cell select{min-width:96px;padding:6px 8px}.table td.notes-cell textarea{min-width:180px}.table td.action-cell .btn{white-space:nowrap;margin-bottom:6px}
+#table{display:block;overflow-x:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#e8f0fe;color:var(--brand-2)}.badge.replied{background:#e6f4ea;color:var(--ok)}.badge.won{background:#fff4d6;color:var(--warn)}.badge.lost{background:#fde8e8;color:var(--bad)}
+.stats{display:flex;gap:14px;margin:0 0 16px;flex-wrap:wrap}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px}.stat b{display:block;font-size:22px}
+#token{max-width:260px;display:inline-block;padding:6px 10px}
+@media (max-width:820px){.quote-box{grid-template-columns:1fr}.hero h1{font-size:30px}.table{display:block;overflow-x:auto;white-space:nowrap}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Alibaba's Verified Supplier badge actually verifies",
+  "description": "Verified Supplier is a paid Alibaba membership tier. SGS or TÜV Rheinland visit the company once and produce an assessment report on business licence, production capacity, QC process and R&D. It is a snapshot of the company on audit day and does not cover your specific order, samples, subcontracting or deposit risk.",
+  "author": { "@type": "Organization", "name": "EastBridge Sourcing", "address": { "@type": "PostalAddress", "addressLocality": "Shenzhen", "addressCountry": "CN" } },
+  "publisher": { "@type": "Organization", "name": "EastBridge Sourcing" },
+  "datePublished": "2027-01-01",
+  "mainEntityOfPage": "https://www.aipayminder.com/guide/alibaba-verified-supplier.html"
+}
+</script>
+<style>
+  .rep { max-width: 860px; margin: 0 auto; }
+  .rep h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .4rem; }
+  .rep .lede { font-size: 1.02rem; color: #444; max-width: 64ch; }
+  .rep h2 { font-size: 1.2rem; margin: 1.6rem 0 .5rem; }
+  .rep h3 { font-size: 1rem; margin: 1rem 0 .2rem; }
+  table.vt { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0 1rem; }
+  table.vt th, table.vt td { border: 1px solid #e6e9ef; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  table.vt th { background: #f6f8fb; font-weight: 600; }
+  table.vt td.y { color: #1b6b3a; font-weight: 600; white-space: nowrap; }
+  table.vt td.n { color: #a12b2b; font-weight: 600; white-space: nowrap; }
+  .chk { list-style: none; padding-left: 0; }
+  .chk li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .4rem; margin: .55rem 0; padding: .6rem .8rem; border: 1px solid #e6e9ef; border-radius: 8px; background: #fff; break-inside: avoid; }
+  .chk li::before { content: "☐"; font-size: 1.25rem; line-height: 1; color: #0b5fff; }
+  .chk b { display: block; font-size: .95rem; }
+  .chk .w { font-size: .88rem; color: #333; margin-top: .15rem; }
+  .chk .flag { font-size: .82rem; color: #8a4b00; margin-top: .2rem; }
+  .chk .flag::before { content: "▲ Red flag: "; font-weight: 600; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.6rem 0; }
+  .cta a { display: block; border: 1.5px solid #0b5fff; border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; color: #0b5fff; font-weight: 600; background: #fff; }
+  .cta a.primary { background: #0b5fff; color: #fff; }
+  .cta a span { display: block; font-weight: 400; font-size: .85rem; margin-top: .25rem; opacity: .9; }
+  .fine { font-size: .82rem; color: #666; }
+  .callout { background: #fff8e6; border-left: 4px solid #f0b429; padding: .8rem 1rem; margin: 1rem 0; font-size: .95rem; }
+  .src { font-size: .84rem; color: #555; }
+  .src li { margin: .25rem 0; }
+  @media print {
+    header.nav, .cta, .noprint { display: none !important; }
+    body { background: #fff; }
+    .chk li, table.vt td, table.vt th { border-color: #bbb; }
+    .section { padding: 0; }
+    @page { margin: 14mm; }
+  }
+  @media (max-width: 600px) { .rep h1 { font-size: 1.4rem; } .cta { grid-template-columns: 1fr; } table.vt { font-size: .84rem; } }
+</style>
+  <!-- Shared GA4 property with www.aipayminder.com; page_location separates the two hosts. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DTVVQSSXNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DTVVQSSXNR', { 'linker': { 'domains': ['eastbridge.surge.sh', 'www.aipayminder.com'] } });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.cta a') : null;
+      if (!a) return;
+      var t = a.getAttribute('href') || '';
+      gtag('event', 'cta_click', { 'event_category': 'cta', 'event_label': 'verified_' + (t.indexOf('report') === 0 ? 'report49' : t.indexOf('checklist') === 0 ? 'checklist' : t) });
+    });
+  </script>
+<link rel="canonical" href="https://www.aipayminder.com/guide/alibaba-verified-supplier.html">
+<link rel="describedby" href="https://www.aipayminder.com/guide/llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EastBridge Sourcing">
+<meta property="og:title" content="Alibaba Verified Supplier badge: what it verifies and the four things it leaves to you — EastBridge">
+<meta property="og:description" content="Verified Supplier is a paid membership with a one-day SGS/TÜV site visit. It proves the company looked like that on audit day. It does not prove your order, your samples or your deposit are safe. Table of what the audit covers, plus the four checks buyers still have to run themselves.">
+<meta property="og:url" content="https://www.aipayminder.com/guide/alibaba-verified-supplier.html">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://okgee.github.io/1688-price-traps/">East<span>Bridge</span></a>
+    <nav>
+      <a href="https://www.aipayminder.com/guide/report.html"><strong>Verify a supplier $49</strong></a>
+      <a href="https://www.aipayminder.com/guide/how-to-order-1688.html">How to order from 1688</a>
+      <a class="btn small" href="https://www.aipayminder.com/guide/checklist.html">Free checklist</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap rep">
+    <h1>Alibaba's "Verified Supplier" badge: what it actually verifies, and the four things it leaves to you</h1>
+    <p class="lede">The blue "Verified" tag is the first filter most buyers apply. It is worth something. It is also a <strong>paid membership tier</strong> — Alibaba sells it to the supplier — and the audit behind it is a <strong>one-day snapshot</strong>. This page is the exact scope of that audit, taken from Alibaba's own program pages, and the checks that are not in it.</p>
+
+    <div class="callout"><strong>Short version:</strong> the badge answers "did this company exist, with these machines and this licence, on the day SGS or TÜV visited?" It does not answer "will this company ship what I paid for?" Those are different questions and only the first one has been asked.</div>
+
+    <h2>1. What the badge is</h2>
+    <p>Verified Supplier (金品诚企) is Alibaba.com's highest supplier membership. The supplier <strong>purchases</strong> it. Alibaba then sends an independent inspection company — SGS or TÜV Rheinland — to the supplier's premises for an on-site assessment, and the supplier gets the tag in search results, on product pages and on its company profile, plus a downloadable assessment report, a 360° factory tour and capability tags. Alibaba's own seller page lists the commercial benefits alongside the trust benefits: more product impressions, more direct inquiries, priority in RFQ, a four- or five-star display rating for the first six months.</p>
+    <p>That is the whole model: the supplier pays, a third party inspects once, Alibaba shows the result. Nothing here is hidden — but the buyer-facing wording ("verified", "inspected", "certified") makes it easy to read as more than a snapshot.</p>
+
+    <h2>2. What the audit covers — and what each row does not tell you</h2>
+    <table class="vt">
+      <tr><th style="width:27%">What SGS / TÜV assess</th><th style="width:36%">What it establishes</th><th>What it does not establish</th></tr>
+      <tr><td>Business licence, ownership status, contact information</td><td>The legal entity exists and the Alibaba storefront belongs to it</td><td>That the entity on the licence is the one on your <strong>invoice and bank account</strong>. Trading companies routinely quote under one name and collect under another.</td></tr>
+      <tr><td>Company type: manufacturer, trader, or both</td><td>The company self-describes and was seen to operate in that mode</td><td>That <strong>your product</strong> is made in-house. A factory can make product A and trade product B from the same roof.</td></tr>
+      <tr><td>Production capacity, machinery, production flow, <strong>subcontractors</strong></td><td>The machines listed were on site on audit day</td><td>That your order will run on those machines. "Subcontractors" is a section of the report, not a prohibition — the report tells you they exist, not that your order avoids them.</td></tr>
+      <tr><td>Quality management system and QC processes</td><td>A documented QC process was shown to the auditor</td><td>That it was followed for your order. Process on paper is not inspection on goods.</td></tr>
+      <tr><td>Product certifications, testing capability</td><td>Certificates existed and were shown</td><td>That the certificate covers <strong>your model and your market</strong>. Holders, model numbers and validity dates still need checking against the issuing body's registry.</td></tr>
+      <tr><td>R&D staff, design process, main clients, export markets</td><td>Claims were presented and recorded</td><td>That the client logos or export figures are accurate beyond what the auditor was shown.</td></tr>
+      <tr><td>After-sales service, overseas service support</td><td>A policy exists</td><td>That a claim will be honoured. The badge is not insurance and does not mediate disputes.</td></tr>
+    </table>
+    <p class="src">Scope as published by Alibaba: <a href="https://activity.alibaba.com/page/verifiedsuppliers.html" rel="nofollow">activity.alibaba.com — Introducing Verified Suppliers</a> and <a href="https://seller.alibaba.com/eu/en/verified-supplier" rel="nofollow">seller.alibaba.com — Verified Supplier</a>. The membership is described there as a purchasable tier with on-site verification by SGS or TÜV Rheinland.</p>
+
+    <h2>3. Three things buyers routinely get wrong about it</h2>
+    <ul class="chk">
+      <li><div><b>"Verified" is not the same as "Gold Supplier with Onsite Check".</b><div class="w">Alibaba has run lighter tiers for years (Gold Supplier, A&amp;V Check, Onsite Check). Only the Verified Supplier tier involves SGS or TÜV. The tags look similar at thumbnail size; check which one the profile actually shows.</div><div class="flag">A profile that says "Onsite checked" being read as "SGS audited".</div></div></li>
+      <li><div><b>The audit has a date, and it is not today.</b><div class="w">The assessment report carries the visit date. Companies change legal representative, address, scope and owner. A report older than about a year describes a previous state of the company.</div><div class="flag">Report date more than 12 months old, or a recent change of legal representative on Qichacha after the audit.</div></div></li>
+      <li><div><b>Verified does not mean your order is protected.</b><div class="w">What protects a specific order is the channel it sits in (Trade Assurance on-platform, a documented PI, a inspection before shipment) and the three names matching: licence = invoice = bank account. None of that is in the badge.</div><div class="flag">"They're Verified, so I'll wire the deposit to the account they emailed."</div></div></li>
+    </ul>
+
+    <h2>4. The four checks the badge leaves to you</h2>
+    <p>These take an afternoon with the supplier's Chinese name and a browser. They are on the free <a href="https://www.aipayminder.com/guide/checklist.html">12-check checklist</a>; the badge covers none of them.</p>
+    <ul class="chk">
+      <li><div><b>Three names match: business licence = proforma invoice = bank account.</b><div class="w">Ask for the licence (营业执照) and read the Chinese name. The PI and the bank beneficiary must carry that exact name. An "affiliated factory" account is a different legal person who owes you nothing.</div></div></li>
+      <li><div><b>Licence scope covers making or exporting your product.</b><div class="w">Read 经营范围 character by character. A wholesale scope (批发/零售/进出口) on a company selling you "factory-direct" goods is a finding, whatever the badge says.</div></div></li>
+      <li><div><b>Change history since the audit date.</b><div class="w">Qichacha or Tianyancha show every amendment — address, legal representative, scope, registered capital — with dates. Compare to the report date. Changes after the audit are unverified by definition.</div></div></li>
+      <li><div><b>Certificate holders, not certificate screenshots.</b><div class="w">Every CE / RoHS / ISO number should be looked up in the issuing body's registry with the Chinese holder name. The audit confirms the company holds certificates; it does not confirm they cover your SKU or your market.</div></div></li>
+    </ul>
+
+    <h2>5. When the badge is enough, and when it is not</h2>
+    <p><strong>Enough:</strong> a sample order under a few hundred dollars, placed and paid inside Trade Assurance, to a Verified supplier whose report is under a year old. The badge plus the platform's mediation is reasonable cover at that size.</p>
+    <p><strong>Not enough:</strong> a deposit of thousands, any order moved off-platform to email and wire, a supplier whose report is stale, a "factory" whose licence scope says trading, or a product with a regulated certification for your market. In those cases the badge tells you the company is real and nothing about the risk you are actually taking.</p>
+
+    <div class="cta">
+      <a class="primary" href="https://www.aipayminder.com/guide/report.html">Get the $49 desk report on one supplier<span>We run the four checks above plus licence translation, change history, related companies and certificate registry lookups, and put VERIFIED / AMBER / NOT VERIFIED on every line. 10-page PDF in 24 hours. No commission from either side.</span></a>
+      <a href="https://www.aipayminder.com/guide/checklist.html">Do it yourself — free 12-check checklist<span>Printable, with the registry link each check uses. Everything on this page is on it.</span></a>
+    </div>
+
+    <p class="noprint" style="font-size:.95rem;max-width:68ch;margin:.4rem 0 0">Coming at this from the other direction — "is this supplier legit, are Verified suppliers safe, what does Trade Assurance actually cover?" — <a href="https://www.aipayminder.com/guide/alibaba-supplier-legit.html">the five checks that answer that question, with the Gold / Verified / Trade Assurance comparison in one table →</a></p>
+    <p class="noprint" style="font-size:.95rem;max-width:68ch;margin:.4rem 0 0">Buying from 1688 rather than Alibaba? The badge system is different there — read <a href="https://www.aipayminder.com/guide/how-to-order-1688.html">how to order from 1688 from abroad</a> and what 实力商家 / 深度验厂 actually mean.</p>
+
+    <p class="fine noprint">Sources: Alibaba's own buyer and seller pages for the Verified Supplier program (linked above), read 1 January 2027. EastBridge Sourcing · Shenzhen · admin@aipayminder.com. This page is desk research, not legal advice and not a site audit.</p>
+  </div>
+</section>
+</body>
+</html>
