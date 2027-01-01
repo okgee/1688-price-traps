@@ -101,6 +101,15 @@ All 20 "6m LED street light" listings, price-sorted, so you can see the tags lan
 
 - [`1688-listing-decoder.csv`](1688-listing-decoder.csv) — all 387 rows: `category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url`. UTF-8 with BOM, opens in Excel.
 
+## Use it as a test fixture
+
+If you're building something that reads 1688 search pages — a scraper, a price tracker, a sourcing copilot — the CSV above is a ready-made labelled set: 387 rows, 17 keywords, `tag` is the ground truth (MAIN / BAIT / HIGH MOQ / OFF-SPEC), `what_it_is` is the one-line reason. Two things a price-only scraper gets wrong that this set makes testable:
+
+- **The cheapest row is usually not the product.** On 9 of 17 keywords the row a `sort by price` puts first is a pole, a part or a different item. 40 of 387 rows are BAIT.
+- **MOQ × unit price is the real number.** 11 rows carry a 500+ minimum; `PE100 water pipe DN200` has three ¥1.24/m rows that need a 10,000-metre order.
+
+Filed as issues where the pattern matters: [husseinhoss155/1688-scraper#5](https://github.com/husseinhoss155/1688-scraper/issues/5) (`max_price` returns only poles) and [okdataapi/taobao-1688-price-monitor#1](https://github.com/okdataapi/taobao-1688-price-monitor/issues/1) (the bottom of a price "spread" is a different product). If you want the link-parsing half (offer IDs, SKU URLs, landed-cost maths) as a package, it's [`link1688-parser` on npm](https://www.npmjs.com/package/link1688-parser), MIT.
+
 ## More
 
 The full pack — every one of the 387 rows laid out per category with the unit and the per-listing note, 37 pages, PDF — is [the 1688 Listing Decoder, $19](https://www.aipayminder.com/guide/decoder.html). The street-light category above is also [on its own page](https://www.aipayminder.com/guide/street-light.html), no email needed.
