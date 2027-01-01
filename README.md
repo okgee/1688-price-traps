@@ -99,7 +99,7 @@ All 20 "6m LED street light" listings, price-sorted, so you can see the tags lan
 
 ## Files
 
-- [`1688-listing-decoder.csv`](1688-listing-decoder.csv) — all 387 rows: `category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url`. UTF-8 with BOM, opens in Excel.
+- [`1688-listing-decoder.csv`](1688-listing-decoder.csv) — all 387 rows: `category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url`. Plain UTF-8, LF line endings; import as UTF-8 in Excel (Data → From Text/CSV) so the Chinese seller names render.
 
 ## More
 
