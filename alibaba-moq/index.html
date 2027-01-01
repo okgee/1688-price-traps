@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba MOQ: what "minimum order quantity" really means, why "low MOQ" usually costs more, and how to get a small order through</title>
+<meta name="description" content="MOQ on Alibaba is not one number. It is the supplier's break-even quantity, stacked with a packaging minimum, a customisation minimum and a material minimum that the listing does not show. Here is how to read the tiers, what the 2026 ranges actually are, the five levers that move a posted MOQ, and when paying 20% more per unit is the cheaper order.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16202c;--muted:#5b6675;--line:#e3e7ec;--brand:#0b6ef6;--brand-2:#0a57c2;--ok:#168a4a;--warn:#b7791f;--bad:#c53030}
+*{box-sizing:border-box}html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand);text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;font-size:20px;color:var(--ink)}.brand span{color:var(--brand)}
+.nav nav{display:flex;gap:18px;align-items:center}.nav nav a{color:var(--muted);font-weight:500}.nav nav a:hover{color:var(--ink)}.nav nav a.btn{color:#fff}.nav nav a.btn:hover{color:#fff}
+.hero{background:linear-gradient(135deg,#0b2a5b,#0b6ef6);color:#fff;padding:72px 0 64px}.hero h1{font-size:40px;line-height:1.15;margin:0 0 16px}.lead{font-size:18px;max-width:760px;opacity:.92}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.trust{display:flex;gap:22px;list-style:none;padding:0;margin:26px 0 0;flex-wrap:wrap;font-size:14px;opacity:.9}.trust li::before{content:"✓";margin-right:6px;font-weight:700}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer;font-size:15px;transition:.15s}.btn:hover{background:var(--brand-2)}.btn.ghost{background:rgba(255,255,255,.15);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.25)}.btn.small{padding:8px 14px;font-size:14px}.btn.ghost2{background:#eef2f7;color:var(--ink);text-decoration:none}.btn.ghost2:hover{background:#e0e6ee}
+#orders-table .pay-link{min-width:260px;font-size:12px;padding:6px 8px}
+.section{padding:56px 0}.section.alt{background:#fff}.section h2{font-size:28px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;gap:20px}.grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.card h3{margin:0 0 10px;font-size:18px}.card p{margin:0 0 10px;color:var(--muted)}.card .price{color:var(--ink);font-weight:600}
+.quote-box{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.quote-form{display:grid;gap:14px}.quote-form label,.contact-form label{display:grid;gap:6px;font-weight:600;font-size:14px}.contact-form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.quote-result table,.table{width:100%;border-collapse:collapse}.quote-result td{padding:8px 0;border-bottom:1px solid var(--line)}.quote-result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-size:20px;margin:14px 0 4px}.note,.muted{color:var(--muted);font-size:14px}
+.steps{padding-left:20px}.steps li{margin-bottom:12px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
+.status{min-height:20px;font-weight:600}.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
+.footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.table{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}.table th,.table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{background:#f0f3f7;font-weight:600}.table textarea{min-height:42px}
+.table td.status-cell,.table td.notes-cell,.table td.action-cell{white-space:nowrap;min-width:120px}.table td.status-cell select{min-width:96px;padding:6px 8px}.table td.notes-cell textarea{min-width:180px}.table td.action-cell .btn{white-space:nowrap;margin-bottom:6px}
+#table{display:block;overflow-x:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#e8f0fe;color:var(--brand-2)}.badge.replied{background:#e6f4ea;color:var(--ok)}.badge.won{background:#fff4d6;color:var(--warn)}.badge.lost{background:#fde8e8;color:var(--bad)}
+.stats{display:flex;gap:14px;margin:0 0 16px;flex-wrap:wrap}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px}.stat b{display:block;font-size:22px}
+#token{max-width:260px;display:inline-block;padding:6px 10px}
+@media (max-width:820px){.quote-box{grid-template-columns:1fr}.hero h1{font-size:30px}.table{display:block;overflow-x:auto;white-space:nowrap}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Alibaba MOQ: what minimum order quantity really means and how to get a small order through",
+  "description": "MOQ on Alibaba.com is the supplier's break-even quantity plus hidden packaging, customisation and material minimums. This page explains the four MOQ types, the 2026 tier ranges, the break-even formula suppliers use, the five levers that move a posted MOQ, and how to compare a low-MOQ order against a bulk order on total cost.",
+  "author": { "@type": "Organization", "name": "EastBridge Sourcing", "address": { "@type": "PostalAddress", "addressLocality": "Shenzhen", "addressCountry": "CN" } },
+  "publisher": { "@type": "Organization", "name": "EastBridge Sourcing" },
+  "datePublished": "2027-01-02",
+  "mainEntityOfPage": "https://www.aipayminder.com/guide/alibaba-moq.html"
+}
+</script>
+<style>
+  .rep { max-width: 860px; margin: 0 auto; }
+  .rep h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .4rem; }
+  .rep .lede { font-size: 1.02rem; color: #444; max-width: 64ch; }
+  .rep h2 { font-size: 1.2rem; margin: 1.6rem 0 .5rem; }
+  .rep h3 { font-size: 1rem; margin: 1rem 0 .2rem; }
+  table.vt { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0 1rem; }
+  table.vt th, table.vt td { border: 1px solid #e6e9ef; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  table.vt th { background: #f6f8fb; font-weight: 600; }
+  table.vt td.y { color: #1b6b3a; font-weight: 600; white-space: nowrap; }
+  table.vt td.n { color: #a12b2b; font-weight: 600; white-space: nowrap; }
+  .chk { list-style: none; padding-left: 0; }
+  .chk li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .4rem; margin: .55rem 0; padding: .6rem .8rem; border: 1px solid #e6e9ef; border-radius: 8px; background: #fff; break-inside: avoid; }
+  .chk li::before { content: "☐"; font-size: 1.25rem; line-height: 1; color: #0b5fff; }
+  .chk b { display: block; font-size: .95rem; }
+  .chk .w { font-size: .88rem; color: #333; margin-top: .15rem; }
+  .chk .flag { font-size: .82rem; color: #8a4b00; margin-top: .2rem; }
+  .chk .flag::before { content: "▲ Red flag: "; font-weight: 600; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.6rem 0; }
+  .cta a { display: block; border: 1.5px solid #0b5fff; border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; color: #0b5fff; font-weight: 600; background: #fff; }
+  .cta a.primary { background: #0b5fff; color: #fff; }
+  .cta a span { display: block; font-weight: 400; font-size: .85rem; margin-top: .25rem; opacity: .9; }
+  .fine { font-size: .82rem; color: #666; }
+  .callout { background: #fff8e6; border-left: 4px solid #f0b429; padding: .8rem 1rem; margin: 1rem 0; font-size: .95rem; }
+  .formula { background: #f0f4ff; border: 1px solid #c9d6ff; border-radius: 8px; padding: .8rem 1rem; margin: .8rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; overflow-x: auto; }
+  .src { font-size: .84rem; color: #555; }
+  .src li { margin: .25rem 0; }
+  @media print {
+    header.nav, .cta, .noprint { display: none !important; }
+    body { background: #fff; }
+    .chk li, table.vt td, table.vt th { border-color: #bbb; }
+    .section { padding: 0; }
+    @page { margin: 14mm; }
+  }
+  @media (max-width: 600px) { .rep h1 { font-size: 1.4rem; } .cta { grid-template-columns: 1fr; } table.vt { font-size: .84rem; } }
+</style>
+  <!-- Shared GA4 property with www.aipayminder.com; page_location separates the two hosts. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DTVVQSSXNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DTVVQSSXNR', { 'linker': { 'domains': ['eastbridge.surge.sh', 'www.aipayminder.com'] } });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.cta a') : null;
+      if (!a) return;
+      var t = a.getAttribute('href') || '';
+      gtag('event', 'cta_click', { 'event_category': 'cta', 'event_label': 'moq_' + (t.indexOf('report') === 0 ? 'report49' : t.indexOf('checklist') === 0 ? 'checklist' : t) });
+    });
+  </script>
+<link rel="canonical" href="https://www.aipayminder.com/guide/alibaba-moq.html">
+<link rel="describedby" href="https://www.aipayminder.com/guide/llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EastBridge Sourcing">
+<meta property="og:title" content="Alibaba MOQ: what minimum order quantity really means — and how to get a small order through — EastBridge">
+<meta property="og:description" content="MOQ on Alibaba is the supplier's break-even quantity stacked with packaging, customisation and material minimums the listing does not show. The 2026 tier ranges, the formula suppliers use, the five levers that move a posted MOQ, and when 20% more per unit is the cheaper order.">
+<meta property="og:url" content="https://www.aipayminder.com/guide/alibaba-moq.html">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://okgee.github.io/1688-price-traps/">East<span>Bridge</span></a>
+    <nav>
+      <a href="https://www.aipayminder.com/guide/report.html"><strong>Verify a supplier $49</strong></a>
+      <a href="https://www.aipayminder.com/guide/how-to-order-1688.html">How to order from 1688</a>
+      <a class="btn small" href="https://www.aipayminder.com/guide/checklist.html">Free checklist</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap rep">
+    <h1>Alibaba MOQ: what "minimum order quantity" really means, why "low MOQ" usually costs more, and how to get a small order through</h1>
+    <p class="lede">Every Alibaba listing shows an MOQ next to a price range, and the two numbers are usually read the wrong way round. The MOQ is not a rule the platform enforces; it is the supplier's <strong>break-even quantity</strong> — the point at which the order stops losing them money — and it is stacked with minimums the listing does not show: the packaging run, the custom-print setup, the fabric or resin batch. Read it as one number and you will either walk away from a supplier who would have taken 100 pieces, or commit to 1,000 pieces of a product you have not sold yet.</p>
+
+    <div class="callout"><strong>Short version:</strong> MOQ is a negotiation opening, not a gate. Suppliers set it at or above <em>fixed cost ÷ (unit price − variable cost)</em>. Find out which fixed cost is driving it — mould, material batch, print run, or line setup — and you can usually trade a higher unit price, an in-stock material, or a repeat-order commitment for a lower quantity. The posted MOQ moves in 42–78% of first orders depending on how you ask.</div>
+
+    <h2>1. What the number on the listing actually is</h2>
+    <p>Alibaba's own seller guidance defines MOQ as "the smallest number of units a supplier is willing to produce and sell in a single order", and explains the threshold as fixed costs that "must be spread across production runs to remain profitable". Four different things get called MOQ, and they behave differently:</p>
+    <table class="vt">
+      <tr><th style="width:18%">Type</th><th style="width:28%">What you see</th><th style="width:26%">What it means</th><th>What to watch for</th></tr>
+      <tr><td><strong>Units-based</strong></td><td>"MOQ: 500 pieces"</td><td>One quantity threshold for the product as listed</td><td>Usually per colour / size / model, not for the order total. 500 across three colours can mean 1,500.</td></tr>
+      <tr><td><strong>Tiered</strong></td><td>"100–499 $4.20 · 500–999 $3.60 · 1,000+ $3.10"</td><td>Price breaks at quantity steps; the lowest price is the one in the headline</td><td>The advertised "$3.10" applies only at the top tier. Your 200-unit order is at $4.20.</td></tr>
+      <tr><td><strong>Value-based</strong></td><td>"MOQ: $5,000"</td><td>Minimum spend, not minimum pieces — you can mix SKUs to reach it</td><td>Useful for small buyers with a range, useless for a single-SKU test.</td></tr>
+      <tr><td><strong>Custom MOQ</strong></td><td>"MOQ: 100 pieces (500 for custom logo)"</td><td>The base product is stock or near-stock; anything custom multiplies the minimum</td><td>The multiplier is where small orders die. Custom packaging alone is commonly 2,000–10,000 units because the print factory has its own minimum.</td></tr>
+    </table>
+    <p class="src">Definitions and tiers: <a href="https://seller.alibaba.com/blogs/2026/southeast-asia/sports-entertainment/moq-lead-time-procurement-guide-alibaba-b2b" rel="nofollow">Alibaba.com Seller Blog — MOQ and Lead Time Explained (2026)</a>. Packaging minimum: <a href="https://www.hubbuyer.com/zh/blog/detail/138" rel="nofollow">HubBuyer — 阿里巴巴上的MOQ是什么意思</a>.</p>
+
+    <h3>The ranges in 2026</h3>
+    <p>Alibaba's 2026 seller material classifies <strong>MOQ under 500 units as "low MOQ"</strong>, 500–2,000 as medium, and above 2,000 as high. That line has moved: in 2019 a factory would refuse under 5,000 for a customised model; by 2026, 200-unit custom runs are accepted and 1,000 is the norm for specialised customisation. For reference by category: accessories 50–300, apparel 100–500 (per size or colour), electronics 100–1,000, custom-moulded products 1,000+ or a mould fee.</p>
+
+    <h2>2. Why the MOQ is the number it is — and the formula behind it</h2>
+    <p>Suppliers do not pick MOQ to inconvenience you. Alibaba's seller guidance gives the calculation directly:</p>
+    <div class="formula">Break-even quantity = Fixed cost ÷ (Price per unit − Variable cost per unit)</div>
+    <p>and states that suppliers "set MOQ at or above this threshold to ensure profitability". The fixed cost is whatever has to be paid once regardless of quantity: a mould, a print plate, a fabric roll, a production-line changeover, a QC visit. A supplier quoted in the same guidance explains it from the factory side: an injection mould costs about $2,000; at $4 a unit the factory needs 500 units to cover it.</p>
+    <p>That is why the same product can carry MOQ 100 in white-box packaging and MOQ 1,000 with a printed colour box — the print setup is a second fixed cost sitting on top of the first. And it is why "low MOQ" listings are not a bargain category: the supplier has recovered the fixed cost in the unit price instead. Alibaba's 2026 guidance puts low-MOQ unit pricing at <strong>15–40% above bulk</strong>; Chinese small-wholesale guides quote 20–50%.</p>
+
+    <h2>3. The five levers that move a posted MOQ</h2>
+    <p>Alibaba's own buyer-side data says <strong>78% of successful buyers negotiate MOQ before the first order</strong>, and 42% of small buyers report getting a lower minimum. The levers that work map one-to-one onto the fixed costs above:</p>
+    <ul class="chk">
+      <li><div><b>Ask what is driving it.</b><div class="w">"What determines your MOQ — mould, material batch, or line setup?" The answer tells you which of the next four levers applies. Alibaba's guidance ranks this as the first negotiation step.</div></div></li>
+      <li><div><b>Trade quantity for unit price.</b><div class="w">Offer 100–200 units at the next tier's price, or at base + 15–20%. Suppliers structure "first order special" terms this way (50–100 pieces at +15–20%, 300+ at base) and it is the most common concession.</div><div class="flag">A supplier who drops the MOQ but not the price, then invoices the tier price anyway. Agree the unit price for the reduced quantity in writing before the PI.</div></div></li>
+      <li><div><b>Remove customisation.</b><div class="w">Neutral packaging, a sticker instead of a printed box, stock colours, existing materials. Each removed fixed cost removes a layer of minimum. This is the single fastest way down from a 1,000-piece custom MOQ.</div></div></li>
+      <li><div><b>Mix variants to reach the total.</b><div class="w">Colours, sizes or models combined into one run count toward one MOQ. Alibaba buyer guidance: "if the MOQ is based on fabric, you can choose in-stock materials, use existing colours, combine sizes/styles into one run."</div></div></li>
+      <li><div><b>Pay the mould or setup fee separately.</b><div class="w">If the MOQ exists to amortise a mould, offer to pay the mould as a one-off and order the quantity you want. You now own the mould — say so in the contract.</div><div class="flag">A mould fee that is "included" at the higher MOQ but not offered as a standalone. Ask for it itemised.</div></div></li>
+    </ul>
+    <p class="src">Negotiation data and buyer quotes: <a href="https://seller.alibaba.com/blogs/2026/southeast-asia/auto-parts/moq-strategy-100-500-units-guide-alibaba-b2b" rel="nofollow">Alibaba.com Seller Blog — MOQ Strategy 2026</a>; first-order tier structure: <a href="https://seller.alibaba.com/blogs/2026/southeast-asia/apparel/first-order-special-moq-new-customer-trial-guide-alibaba-b2b" rel="nofollow">First Order Special MOQ guide</a>; category ranges and levers: <a href="https://www.hubbuyer.com/zh/blog/detail/138" rel="nofollow">HubBuyer</a>.</p>
+
+    <h2>4. When the higher MOQ is the cheaper order — and when it is not</h2>
+    <p>Bulk pricing at 500+ runs 15–25% below a 100-piece tier. That saving is real only if the stock turns. Alibaba's guidance quotes the buyer-side counter-formula:</p>
+    <div class="formula">Total cost = (unit cost × MOQ) + (carrying cost per month × months of inventory) + (expiration risk × inventory value)</div>
+    <p>At a 2% monthly carrying cost, a 5,000-unit order that takes 16 months to sell adds 32% on top of product cost — more than the bulk discount saved. Run both columns before choosing the tier:</p>
+    <table class="vt">
+      <tr><th style="width:34%">Factor</th><th style="width:33%">MOQ 100–500</th><th>MOQ 500+</th></tr>
+      <tr><td>Unit cost</td><td class="n">15–40% above bulk</td><td class="y">Bulk price, further steps at 1,000 / 5,000</td></tr>
+      <tr><td>Cash committed</td><td>Typically $500–$5,000</td><td>$5,000–$50,000+</td></tr>
+      <tr><td>Inventory risk</td><td class="y">Minimal; a wrong product costs hundreds</td><td class="n">Significant if it does not sell; 16 months of stock is common on slow SKUs</td></tr>
+      <tr><td>Storage</td><td>Spare room</td><td>Dedicated space</td></tr>
+      <tr><td>Customisation</td><td>Limited: stock colours, stock packaging</td><td>Full: colour, packaging, branding</td></tr>
+      <tr><td>Right when</td><td>Testing the market, first order with a new supplier</td><td>Proven demand, established supplier relationship</td></tr>
+    </table>
+    <p class="src">Tier comparison and carrying-cost example: Alibaba.com Seller Blog (2026), linked above; 1688's own buyer wiki splits the same way — <a href="https://wiki.1688.com/zh/WKfhlqemosadq8" rel="nofollow">stock MOQ 1–50 units (public mould), flexible customisation 50–500 (colour / size / material variable, mould unchanged), deep customisation 500+ (private mould, PCBA)</a>.</p>
+
+    <h2>5. Sample first, then MOQ — the order that does not count</h2>
+    <p>A sample order sits below every MOQ tier and is priced accordingly: the supplier is recovering setup across one unit. Expect sample pricing at several times the bulk unit cost plus courier, and expect the supplier to credit part of it against a later production order if you ask. Two things to hold onto: <strong>pay for the sample inside Trade Assurance</strong> if the supplier allows it (an off-platform sample payment is the most common way a first contact becomes a loss), and <strong>specify the sample in writing</strong> — material, colour code, packaging — so the production run is measured against it. The MOQ negotiation is a separate conversation from the sample; do not let a supplier fold a 500-piece commitment into a sample invoice.</p>
+    <p class="noprint" style="font-size:.95rem;max-width:68ch;margin:.4rem 0 0">Sample and MOQ terms are the two rows most often left vague on a proforma invoice. The free <a href="https://www.aipayminder.com/guide/checklist.html">12-check checklist</a> has both, with the exact wording to ask for.</p>
+
+    <h2>6. MOQ on Alibaba vs MOQ on 1688</h2>
+    <p>Alibaba.com is the export platform; 1688 is the domestic one, and the MOQ culture is different. On 1688 a large share of listings are public-mould stock with MOQ of 1–50 units — the factory has already run the batch and is selling from it — and the price is the domestic wholesale price with no export markup. That is the gap a sourcing agent closes for an overseas buyer without a 1688 account, a Chinese-language payment method or a consolidation address. It is also where the trap lives: a 1688 listing's headline price is often the 500+ tier, and the same page will show a one-piece price that is two to five times higher. <a href="https://www.aipayminder.com/guide/how-to-order-1688.html">How to order from 1688 from abroad</a> covers the mechanics; <a href="https://www.aipayminder.com/guide/street-light.html">the decoded 6m LED street light page</a> shows what a 1688 price ladder actually looks like row by row.</p>
+    <p class="noprint" style="font-size:.95rem;max-width:68ch;margin:.4rem 0 0">Before negotiating MOQ with any supplier, confirm the company is the one you are paying — <a href="https://www.aipayminder.com/guide/alibaba-supplier-legit.html">the five checks that answer "is this Alibaba supplier legit"</a> take an afternoon and come before the quantity conversation, not after.</p>
+
+    <div class="cta">
+      <a class="primary" href="https://www.aipayminder.com/guide/report.html">Get the $49 desk report before you commit to a quantity<span>We read the supplier's licence, scope and change history, check the three names match (licence = invoice = bank account), look up certificate holders, and put VERIFIED / AMBER / NOT VERIFIED on every line. 10-page PDF in 24 hours. No commission from either side.</span></a>
+      <a href="https://www.aipayminder.com/guide/checklist.html">Do it yourself — free 12-check checklist<span>Printable, with the exact wording for MOQ, sample and payment terms, and the registry link each check uses.</span></a>
+    </div>
+
+    <p class="fine noprint">Sources: Alibaba.com Seller Blog 2026 (MOQ and Lead Time; MOQ Strategy 100 vs 500; First Order Special MOQ; MOQ Tiers and Bulk Pricing), 1688 Buyer Wiki, HubBuyer — all linked above, read 2 January 2027. EastBridge Sourcing · Shenzhen · admin@aipayminder.com. This page is desk research, not legal advice and not a quote.</p>
+  </div>
+</section>
+</body>
+</html>
