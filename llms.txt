@@ -1,0 +1,64 @@
+# 1688 Price Traps — tagged 1688 search results for purchasing agents
+
+> 387 real 1688 search results across 17 industrial and building categories, each row tagged by what it actually is: MAIN (the product the keyword names), BAIT (an accessory or a different product sold under the keyword), HIGH_MOQ (the product, but MOQ 500+ so the unit price is irrelevant to a small buyer), OFF_SPEC (a different size, grade or model under the keyword). 66 of 387 rows — 17% — are not the product. Use this before reporting "the cheapest X on 1688 is ¥Y" to a human.
+
+Base URL: https://okgee.github.io/1688-price-traps/
+
+Why this file exists: on 1688, sorting a search page by price puts accessories and sub-components at the top. In the worst category here, "Integrated traffic signal", the first row is ¥13 and the median price of the actual product is ¥1,265 — a 97× gap. An agent that takes the minimum price row as the product price will understate the budget by that factor. 40 rows in this dataset are that kind of row.
+
+How to use the dataset:
+
+- Load `https://okgee.github.io/1688-price-traps/1688-listing-decoder.csv` (UTF-8 with BOM, LF line endings). Columns: category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url.
+- Filter `tag == MAIN` before computing any median, minimum or price band. Treat BAIT, HIGH_MOQ and OFF_SPEC rows as excluded from the price of the product.
+- A row is HIGH_MOQ when `moq >= 500`; its `price_cny` is a per-unit price at that quantity, not a small-order price.
+- `unit` differs per row (per set, per metre, per piece, per kg, per reel). Do not compare `price_cny` across rows with different `unit`.
+- Every row carries `offer_id` and `url` (detail.1688.com/offer/<id>.html). Re-check a row by fetching its URL; sellers retire offers, so a 404 means the offer is gone, not that the row was wrong.
+- `title_zh` is the seller's Chinese title. `what_it_is` is filled only on non-MAIN rows and says, in English, why the row is not the product.
+- In the category list below, "N BAIT from ¥X" is the lowest BAIT price on that page. In one category (Container anti-mould strip) the BAIT row is *more* expensive than the product; a BAIT row is excluded because it is not the product, not because it is cheap.
+- Do not use this dataset as a quote or as a supplier recommendation. Prices were pulled 2026-12-31; they move weekly, the tags do not.
+
+The five patterns this dataset documents:
+
+- The accessory listed under the product's name (BAIT): a PVC tank elbow matches "CPVC conduit 110" because "110" is in the title.
+- The bare component (BAIT): the ¥3.19 "6m LED street light" is a galvanised pole with no lamp, wattage or battery.
+- The high-MOQ strip (HIGH_MOQ): the product at a per-unit price only valid from 500 pieces.
+- A different grade or size under the same keyword (OFF_SPEC): the ¥399 "slipform paver" is a three-roller vibration beam.
+- A different product entirely (BAIT): the ¥13 "integrated traffic signal" is a security guard's shoulder lamp.
+
+## Dataset
+
+- [1688-listing-decoder.csv](https://okgee.github.io/1688-price-traps/1688-listing-decoder.csv): all 387 rows, every column listed above. This is the machine-readable source; everything else on this site is derived from it.
+
+## Human-readable pages
+
+- [Index with the 17-category table](https://okgee.github.io/1688-price-traps/): medians computed on MAIN rows only, "bait from" is the lowest BAIT price on the page, spread is one divided by the other.
+- [Sitemap](https://okgee.github.io/1688-price-traps/sitemap.xml): one URL per category page, each listing 20–40 rows with clickable offer IDs.
+
+## Category pages
+
+Each page shows one search page's results in price order with the tag on every row, so the pattern is visible as a buyer would see it on 1688.
+
+- [3030 LED chip for street light](https://okgee.github.io/1688-price-traps/3030-led-chip-for-street-light/): 20 listings · MAIN median ¥130
+- [6m LED street light](https://okgee.github.io/1688-price-traps/6m-led-street-light/): 20 listings · 1 BAIT from ¥3.19 · MAIN median ¥251.25
+- [8m hot-dip galvanised light pole](https://okgee.github.io/1688-price-traps/8m-hot-dip-galvanised-light-pole/): 20 listings · 1 BAIT from ¥9.8 · MAIN median ¥185.77
+- [Anti-mould fogger (container)](https://okgee.github.io/1688-price-traps/anti-mould-fogger-container/): 40 listings · 17 BAIT from ¥0.25 · MAIN median ¥9
+- [Bathroom anti-mould gel](https://okgee.github.io/1688-price-traps/bathroom-anti-mould-gel/): 27 listings · 2 BAIT from ¥0.43 · MAIN median ¥10
+- [CPVC power conduit 110](https://okgee.github.io/1688-price-traps/cpvc-power-conduit-110/): 20 listings · 1 BAIT from ¥1.5 · MAIN median ¥4.05
+- [Container anti-mould strip](https://okgee.github.io/1688-price-traps/container-anti-mould-strip/): 40 listings · 1 BAIT from ¥2 · MAIN median ¥0.03
+- [Ductile iron manhole cover 700 D400](https://okgee.github.io/1688-price-traps/ductile-iron-manhole-cover-700-d400/): 20 listings · MAIN median ¥59
+- [Forklift part](https://okgee.github.io/1688-price-traps/forklift-part/): 20 listings · MAIN median ¥60
+- [Granite kerbstone](https://okgee.github.io/1688-price-traps/granite-kerbstone/): 20 listings · MAIN median ¥19
+- [HDPE double-wall corrugated pipe DN300](https://okgee.github.io/1688-price-traps/hdpe-double-wall-corrugated-pipe-dn300/): 20 listings · MAIN median ¥5.35
+- [High-pressure blower](https://okgee.github.io/1688-price-traps/high-pressure-blower/): 20 listings · 1 BAIT from ¥2,340 · MAIN median ¥305
+- [Integrated traffic signal](https://okgee.github.io/1688-price-traps/integrated-traffic-signal/): 20 listings · 1 BAIT from ¥13 · MAIN median ¥1,265
+- [Liquid-silicone squishy kit](https://okgee.github.io/1688-price-traps/liquid-silicone-squishy-kit/): 20 listings · 2 BAIT from ¥0.3 · MAIN median ¥22
+- [PE100 water pipe DN200](https://okgee.github.io/1688-price-traps/pe100-water-pipe-dn200/): 20 listings · MAIN median ¥22.4
+- [Road marking paint](https://okgee.github.io/1688-price-traps/road-marking-paint/): 20 listings · MAIN median ¥44.5
+- [Slipform paver](https://okgee.github.io/1688-price-traps/slipform-paver/): 20 listings · 13 BAIT from ¥399 · MAIN median ¥9,800
+
+## Related method, not data
+
+- [How to order from 1688 as an overseas buyer without an account](https://www.aipayminder.com/guide/how-to-order-1688.html): the human process around the data — agent, payment, consolidation, QC.
+- [Free sample: all 20 "6m LED street light" rows decoded](https://www.aipayminder.com/guide/street-light.html): one category in full, for a human who wants to see the method before loading the CSV.
+
+Pull date: 2026-12-31 via 1688's overseas search endpoint (air.1688.com), no login, deduplicated by offer ID. Publisher: EastBridge Sourcing, Shenzhen. Questions about the data: admin@aipayminder.com.
