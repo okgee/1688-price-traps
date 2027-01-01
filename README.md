@@ -4,7 +4,7 @@
 
 We pulled the public search results for **17 categories** — building materials, road hardware, mould prevention, a toy kit — and tagged every one of the **387 listings** by what it actually is, not what the title says.
 
-Of the 387 rows, **308 are the product** you searched for. The other **79 — 20% — are not**: 48 are an accessory or a different product sold under the same keyword (**BAIT**), 11 carry a MOQ of 500+ pieces so the unit price is irrelevant to a small buyer (**HIGH MOQ**), 20 are a decorative, household or machine-grade variant (**OFF-SPEC**).
+Of the 387 rows, **321 are the product** you searched for. The other **66 — 17% — are not**: 40 are an accessory or a different product sold under the same keyword (**BAIT**), 11 carry a MOQ of 500+ pieces so the unit price is irrelevant to a small buyer (**HIGH MOQ**), 15 are a different size, grade or model under the same keyword (**OFF-SPEC**).
 
 ## The 17 categories
 
@@ -14,21 +14,21 @@ Of the 387 rows, **308 are the product** you searched for. The other **79 — 20
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3030 LED chip for street light | 20 | 20 | 0 | 0 | 0 | 130 | — | — |
 | 6m LED street light | 20 | 15 | 1 | 0 | 4 | 251.25 | 3.19 | 79× |
-| 8m hot-dip galvanised light pole | 20 | 16 | 1 | 0 | 3 | 166.67 | 9.8 | 17× |
+| 8m hot-dip galvanised light pole | 20 | 18 | 1 | 0 | 1 | 185.77 | 9.8 | 19× |
 | Anti-mould fogger (container) | 40 | 22 | 17 | 1 | 0 | 9 | 0.25 | 36× |
 | Bathroom anti-mould gel | 27 | 25 | 2 | 0 | 0 | 10 | 0.43 | 23× |
 | CPVC power conduit 110 | 20 | 18 | 1 | 0 | 1 | 4.05 | 1.5 | 3× |
 | Container anti-mould strip | 40 | 37 | 1 | 0 | 2 | 0.03 | 2 | — |
-| Ductile iron manhole cover 700 D400 | 20 | 18 | 1 | 0 | 1 | 54.5 | 7 | 8× |
+| Ductile iron manhole cover 700 D400 | 20 | 19 | 0 | 0 | 1 | 59 | — | — |
 | Forklift part | 20 | 19 | 0 | 0 | 1 | 60 | — | — |
-| Granite kerbstone | 20 | 18 | 1 | 0 | 1 | 19.5 | 2 | 10× |
-| HDPE double-wall corrugated pipe DN300 | 20 | 17 | 0 | 1 | 2 | 5.8 | — | — |
-| High-pressure blower | 20 | 17 | 0 | 0 | 3 | 280 | — | — |
-| Integrated traffic signal | 20 | 15 | 4 | 0 | 1 | 1,330 | 13 | 102× |
+| Granite kerbstone | 20 | 19 | 0 | 0 | 1 | 19 | — | — |
+| HDPE double-wall corrugated pipe DN300 | 20 | 16 | 0 | 1 | 3 | 5.35 | — | — |
+| High-pressure blower | 20 | 19 | 1 | 0 | 0 | 305 | 2,340 | — |
+| Integrated traffic signal | 20 | 18 | 1 | 0 | 1 | 1,265 | 13 | 97× |
 | Liquid-silicone squishy kit | 20 | 13 | 2 | 5 | 0 | 22 | 0.3 | 73× |
-| PE100 water pipe DN200 | 20 | 12 | 4 | 4 | 0 | 39.89 | 1.19 | 34× |
-| Road marking paint | 20 | 19 | 1 | 0 | 0 | 50 | 2.1 | 24× |
-| Slipform paver | 20 | 7 | 12 | 0 | 1 | 9,800 | 399 | 25× |
+| PE100 water pipe DN200 | 20 | 16 | 0 | 4 | 0 | 22.4 | — | — |
+| Road marking paint | 20 | 20 | 0 | 0 | 0 | 44.5 | — | — |
+| Slipform paver | 20 | 7 | 13 | 0 | 0 | 9,800 | 399 | 25× |
 
 Units differ per row (per set, per metre, per piece, per kg); the CSV states the unit on every listing. The point of the table is the spread column, not the medians.
 
@@ -61,7 +61,7 @@ Search "container anti-mould strip". The page opens at ¥0.01 (per strip, MOQ 1,
 All 20 "6m LED street light" listings, price-sorted, so you can see the tags land on real rows.
 
 | Price ¥ | MOQ | Tag | Seller | What it is | Listing |
-|---:|---:|---|---|---|---|
+|---:|---:|---:|---|---|---|
 | 3.19 | 5 | BAIT | 高邮耀祥照明电器厂 | Galvanised pole, no lamp | [1085108013181](https://detail.1688.com/offer/1085108013181.html) |
 | 88 | 1 | OFF-SPEC | 中山弘源照明厂 | Decorative landscape set, 回纹 pole | [1031873311132](https://detail.1688.com/offer/1031873311132.html) |
 | 92 | 1 | OFF-SPEC | 临沂恒鑫光电科技有限公司 | Decorative landscape set, 回纹 pole | [1059212836738](https://detail.1688.com/offer/1059212836738.html) |
@@ -85,7 +85,7 @@ All 20 "6m LED street light" listings, price-sorted, so you can see the tags lan
 
 ## How to read a 1688 page yourself, in 60 seconds
 
-1. **Sort by price, then do not read row 1 as the price.** On these 17 pages the first row that is actually the product sits at row 2 at the median; on 4 of them (anti-mould fogger, slipform paver, PE100 pipe, street light…) it is row 4 or lower.
+1. **Sort by price, then do not read row 1 as the price.** On these 17 pages the first row that is actually the product sits at row 2 at the median; on 3 of them (anti-mould fogger, slipform paver, PE100 pipe, street light…) it is row 4 or lower.
 2. **Read the title for what is *not* said.** No wattage, no size, no material = the price is for the frame, the pole or the housing.
 3. **Check the unit before the number.** 件 (piece), 米 (metre), 套 (set), 公斤 (kg). A ¥0.01 listing is per-piece.
 4. **Check MOQ × unit price, and whether the price is per piece or per pack.** A ¥0.01 strip at 2,000 MOQ is a ¥20 line — fine. A ¥30 roll of 2,000 strips is ¥0.015 a strip — also fine. They look 3,000× apart on the page.
@@ -93,13 +93,13 @@ All 20 "6m LED street light" listings, price-sorted, so you can see the tags lan
 ## Method
 
 - Source: 1688 public search results (overseas search endpoint), one query per category, first page, sorted by price. Pulled December 2026.
-- Tagging: overrides first, then keyword rules (part words such as 配件 / 接头 / 支架 / 振动梁 in the title → BAIT; 景观 / 回纹 / 庭院 → OFF-SPEC for lighting), then MOQ ≥ 500 → HIGH MOQ, then price outside 15%–5× of the category band → BAIT / OFF-SPEC. 33 single rows plus two whole categories (forklift parts, 40 anti-mould-strip rows) were tagged by hand after reading every title.
+- Tagging: overrides first, then keyword rules (part words such as 配件 / 接头 / 支架 / 振动梁 in the title → BAIT; 景观 / 回纹 / 庭院 → OFF-SPEC for lighting), then MOQ ≥ 500 → HIGH MOQ, then price outside 15%–5× of the category band → BAIT / OFF-SPEC. 86 single rows plus two whole categories (forklift parts, 40 anti-mould-strip rows) were tagged by hand after reading every title.
 - Two categories could not be tagged by rule and were read by hand, row by row. For **forklift parts** the search term *is* "配件" (parts), so the usual "配件 in the title = bait" rule would have flagged every real part. For **container anti-mould strips** a MOQ of 1,000–2,000 is the normal order unit, not a trap — the trap there is per-strip vs per-roll pricing (¥0.01–0.02 per strip, ¥20–135 per 2,000-piece roll).
 - Nothing here is a judgement on the sellers. Listing a pole at ¥3.19 is allowed; it is the buyer who has to know that is what the number is.
 
 ## Files
 
-- [`1688-listing-decoder.csv`](1688-listing-decoder.csv) — all 387 rows: `category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url`. Plain UTF-8, LF line endings; import as UTF-8 in Excel (Data → From Text/CSV) so the Chinese seller names render.
+- [`1688-listing-decoder.csv`](1688-listing-decoder.csv) — all 387 rows: `category, tag, price_cny, moq, unit, company, title_zh, what_it_is, offer_id, url`. UTF-8 with BOM, opens in Excel.
 
 ## More
 
